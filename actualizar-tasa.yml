@@ -1,0 +1,31 @@
+name: Actualizar tasa elTOQUE
+
+on:
+  schedule:
+    - cron: '15 */4 * * *'   # cada 4 horas
+  workflow_dispatch:          # permite ejecutarlo a mano desde la pestaña Actions
+
+permissions:
+  contents: write
+
+concurrency:
+  group: actualizar-tasa
+  cancel-in-progress: false
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Consultar tasa
+        env:
+          ELTOQUE_API_TOKEN: ${{ secrets.ELTOQUE_API_TOKEN }}
+        run: python3 scripts/actualizar_tasa.py
+
+      - name: Guardar cambios
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tasa.json
+          git diff --cached --quiet || (git commit -m "Actualizar tasa elTOQUE" && git push)

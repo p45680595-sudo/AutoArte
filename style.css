@@ -550,3 +550,10 @@ footer {
     font-size: 12px;
     opacity: 0.85;
 }
+
+
+/* Columnas CUP: separadas visualmente del grupo USD */
+th.columna-cup { background: #334155; border-left: 2px solid #94a3b8; }
+td.columna-cup { background: #f1f5f9; border-left: 2px solid #cbd5e1; font-weight: 600; }
+.total-cup { background: #dbeafe !important; border: 1px solid #bfdbfe; }
+.nota-tasa { margin-top: 8px; font-size: 12px; opacity: .9; line-height: 1.5; }
